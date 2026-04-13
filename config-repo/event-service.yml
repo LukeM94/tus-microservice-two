@@ -1,0 +1,34 @@
+# Configuration for event-service (default / instance 1)
+server:
+  port: 8081
+
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/eventdb?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    database-platform: org.hibernate.dialect.MySQLDialect
+    show-sql: false
+resilience4j:
+  circuitbreaker:
+    instances:
+      venue-service:
+        sliding-window-size: 5
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 10s
+        permitted-number-of-calls-in-half-open-state: 3
+        register-health-indicator: true
+  retry:
+    instances:
+      venue-service:
+        max-attempts: 3
+        wait-duration: 500ms
+
+logging:
+  level:
+    com.tus.eventservice: DEBUG
+    io.github.resilience4j: DEBUG

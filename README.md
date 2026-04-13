@@ -1,0 +1,5 @@
+For this assignment, I refined my ticket booking system that I built using Java 21 and Spring Boot for the first Microservices assignment. The application is a ticket booking system that manages events (concerts, gigs) and the tickets associated with them. It also manages venues, which are either stadiums or clubs.
+
+I split it into a distributed microservices architecture. The reason for doing this is that  in a real, production, booking system, the events and ticketing have different scaling and availability requirements to venue management. Events might see spikes in traffic when tickets go on sale, while venue data is relatively static. Splitting them means each service can be deployed, scaled, and updated independently.
+
+The system demonstrates five cloud-native behaviours, service discovery, externalised configuration, inter-service communication with resilience, distributed tracing for observability, and JWT-based authentication at the gateway.

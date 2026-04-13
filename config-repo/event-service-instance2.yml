@@ -1,0 +1,4 @@
+# Profile-specific override for event-service second instance
+# Activated with: --spring.profiles.active=instance2
+server:
+  port: 8082
